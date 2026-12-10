@@ -96,26 +96,26 @@ password.txt
 Warning: anyone who copies both `FLOP.json` and `password.txt` can
 unlock the wallet. Keep this folder private.
 
-## Step 6 — Create your config
+## Step 6 — Check your config (already created for you)
 
-Copy the example config to `config.json`:
+`config.json` is already in the folder. You do **not** need to create
+or copy anything. Just open it in Notepad, edit only if needed, and save.
 
-Windows PowerShell:
+What each part does:
 
-```
-Copy-Item config.example.json config.json
-```
+- `"escrow_flop": 4.4` — how much FLOP the tool locks for one session.
+  This is the only line most people ever change. If your balance is
+  low, lower it to an amount you can afford (minimum `0.5`), then save.
+  It must still meet a miner's live minimum, or no session will settle.
+- `"miners": [...]` — the miners the tool tries, in order. If the first
+  has no live offer or no capacity, it tries the next one. Leave this
+  list as it is unless you know what you are changing.
+- `"max_fee_checker_flop": 0.01` — your fee safety limit. If the chain
+  fee is above this, the tool stops instead of spending. Leave it.
+- `"keystore": "FLOP.json"` and `"password_file": "password.txt"` —
+  the file names from Steps 4 and 5. Leave them exactly as they are.
 
-Linux/WSL:
-
-```
-cp config.example.json config.json
-```
-
-The default escrow is **4.4 FLOP**. If your balance is low, open
-`config.json` in Notepad, change `"escrow_flop": 4.4` to a lower amount
-you can afford (minimum `0.5`), and save. Remember the escrow must still
-meet a miner's live minimum, or no session will settle.
+If 4.4 FLOP is fine for you, change nothing — just close the file.
 
 ## Step 7 — Run it (claims and spends)
 
@@ -149,8 +149,6 @@ checked your balance and channels. Never pay twice.
 
 ## Common problems
 
-- **`First run: created config.json`** — normal, not an error. The tool
-  copied the example config for you (default escrow 4.4).
 - **`Missing password.txt`** — you skipped Step 5, or the file is named
   `password.txt.txt`. Turn on file extensions in Windows Explorer to check.
 - **`Missing keystore file: FLOP.json`** — the keystore is not in this
@@ -169,10 +167,11 @@ checked your balance and channels. Never pay twice.
 
 - `flop_testnet.py` — the tool. Run it with `--real` to claim/spend.
 - `fee-check.mjs` — read-only fee estimate. No keys, no signing.
-- `config.example.json` — example config, default escrow 4.4 FLOP.
+- `config.json` — your config, already created. Edit `escrow_flop` only if needed.
+- `config.example.json` — backup copy of the default config.
 - `config.test-low.json` — low-escrow example config (1.0 FLOP).
 - `SECURITY.md` — the short security rules.
 - `TODO.md` — known unfinished work.
 
-Your local `FLOP.json`, `password.txt`, `config.json`, and
-`prompt-state.txt` are **yours only** and are blocked by `.gitignore`.
+Your local `FLOP.json`, `password.txt`, and `prompt-state.txt` are
+**yours only** and are blocked by `.gitignore`.
