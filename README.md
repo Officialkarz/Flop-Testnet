@@ -107,7 +107,7 @@ from the terminal, so this step is very important. Take it slowly.
    **Linux/WSL:** open a terminal and go into the folder with `cd`,
    for example `cd ~/Downloads/Flop-Testnet-main`.
 
-4. Check you are in the right folder. Type this and press **Enter**:
+5. Check you are in the right folder. Type this and press **Enter**:
 
    - Windows: `dir`
    - Linux/WSL: `ls`
@@ -231,7 +231,8 @@ python flop_testnet.py --real
 
 The tool will, in order:
 
-1. Check the network fee. If the fee is too high, it stops.
+1. Check the network fee. If the fee is too high, or the fee cannot
+   be read, it stops to protect your FLOP.
 2. Try to claim free FLOP from the faucet. If the claim fails, it
    still checks the FLOP you already have.
 3. Stop if your balance is too low to pay the miner plus the fee.
@@ -248,7 +249,7 @@ your balance. Never pay twice.
 
 - **Password error** — `password.txt` is still empty, or the password
   inside it is wrong. Open it, check it, and save again.
-- **`Missing keystore file: FLOP.json`** — your wallet file is not in
+- **"Your wallet file FLOP.json is not in this folder"** — your wallet file is not in
   this folder, or it has the wrong name. Rename it to exactly
   `FLOP.json`.
 - **`python` is not recognised** — Python was not added to PATH.
