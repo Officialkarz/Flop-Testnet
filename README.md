@@ -11,6 +11,15 @@ You do not need to know coding. Just follow the steps and copy-paste.
 > Testnet only. This is not an official Flop Labs tool. No reward is
 > promised.
 
+## In one minute
+
+1. The faucet gives your wallet free test FLOP.
+2. This tool pays a miner's AI to answer one detailed question.
+3. When that payment settles, you earn vouchers (points), and
+   spending unlocks your next faucet claim.
+4. You run one command. The tool does the rest and tells you in
+   plain English what happened.
+
 ## Before you start — read this first
 
 - You need a computer and a FLOP testnet wallet that already has
