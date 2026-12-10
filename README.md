@@ -13,6 +13,10 @@ You do not need to know coding. Just follow the steps and copy-paste.
 
 ## Before you start — read this first
 
+- You need a computer and a FLOP testnet wallet that already has
+  some test FLOP, or can claim it. This tool does not create a wallet
+  for you.
+
 - Use the **same wallet you already use** for FLOP testnet. Do not make
   extra wallets for this tool. One person, one wallet.
 - Never put your **seed words** (the 12 or 24 secret words) in this
@@ -76,16 +80,41 @@ and creates a folder called `node_modules`. You only do this once.
 
 ## Step 4 — Put your wallet file in the folder
 
-1. Open your wallet app (for example Talisman or SubWallet).
-2. Export your FLOP testnet account as a **JSON file**. This is your
-   wallet file. It is **not** your seed words.
-3. Move that file into this folder and rename it to exactly:
+First, export your wallet file from your wallet app. Use the steps
+for your app:
+
+**Talisman**
+
+1. Open Talisman and open your FLOP testnet account.
+2. Choose **Export as JSON**.
+3. Set a password for the file when it asks. Remember this password —
+   you will type it in Step 5.
+4. Save the downloaded file.
+
+**SubWallet**
+
+1. Open SubWallet and click your account name.
+2. Click the icon beside your FLOP account.
+3. Open **Account details**, then choose **Export**.
+4. Enter your SubWallet password.
+5. Choose **JSON file** and export/download it. Remember the password
+   for this file — you will type it in Step 5.
+
+Then, for both apps:
+
+1. Move the downloaded file into this folder.
+2. Rename it to exactly:
 
 ```
 FLOP.json
 ```
 
+3. Check the name carefully. It must not be `FLOP.json.json`.
+   On Windows, turn on **File name extensions** in File Explorer
+   (View menu) so you can see the full name.
 4. Never send this file to anyone. Never upload it anywhere.
+
+This file is your wallet file. It is **not** your seed words.
 
 ## Step 5 — Put your password in password.txt (already created for you)
 
@@ -93,7 +122,8 @@ FLOP.json
 create it.
 
 1. Open `password.txt` in Notepad.
-2. Type **only** the password for your wallet file. One line, nothing else.
+2. Type **only** the password you set when you exported the wallet
+   file in Step 4. One line, nothing else.
 3. Save and close it.
 
 Warning: anyone who copies both `FLOP.json` and `password.txt` can
@@ -147,8 +177,8 @@ The tool will, in order:
 3. Stop if your balance is too low to pay the miner plus the fee.
 4. Ask the miners one by one until one accepts your question.
 
-When it finishes, check your **balance and vouchers** to confirm it
-worked. Do not trust the tool's message alone.
+When it finishes, check your **balance and vouchers** in your wallet
+app to confirm it worked. Do not trust the tool's message alone.
 
 If you see `STOP: outcome not confirmed`, it means the tool does not
 know if it worked. **Do not run it again** until you have checked

@@ -53,22 +53,25 @@ def main():
     cfg = load_config()
     escrow = float(cfg.get("escrow_flop", 3.5))
     if escrow < 0.5:
-        err("Escrow must be 0.5 FLOP or above.")
+        err("The amount in config.json is too low. Set escrow_flop to 0.5 or above.")
         return 2
     pw_file = os.path.join(BASE, cfg.get("password_file", "password.txt"))
     if not os.path.exists(pw_file):
-        err("Missing password.txt")
+        err("password.txt is missing from this folder.")
+        return 2
+    if not open(pw_file).read().strip():
+        err("password.txt is empty. Open it, type your wallet password, and save. See Step 5.")
         return 2
     if not cfg.get("keystore"):
-        err("Missing keystore in config.json")
+        err("config.json does not name your wallet file. Leave the keystore line as it is.")
         return 2
     miners = cfg.get("miners") or [{"name":"edge-19","miner":cfg.get("miner"),"endpoint":cfg.get("endpoint"),"model":cfg.get("model","qwen/qwen3-8b")}]
     miners = [m for m in miners if m.get("miner") and m.get("endpoint") and not m.get("banned")]
     if not miners:
-        err("No usable miner. All miners are missing or banned.")
+        err("No miner is available in config.json. Leave the miners list as it is.")
         return 2
     if not os.path.exists(os.path.join(BASE, cfg["keystore"])):
-        err(f"Missing keystore file: {cfg['keystore']}")
+        err(f"Your wallet file {cfg['keystore']} is not in this folder. See Step 4.")
         return 2
     env = dict(os.environ)
     env["FLOP_PW"] = open(pw_file).read().strip()
@@ -78,8 +81,9 @@ def main():
     max_fee = float(cfg.get("max_fee_checker_flop", 0.01))
     try:
         fp = subprocess.run([shutil.which("node") or "node", os.path.join(BASE, "fee-check.mjs")], capture_output=True, text=True, timeout=120, cwd=BASE)
-        fout = (fp.stdout or "") + (fp.stderr or "")
-        print(fout.strip())
+        fout = fp.stdout or ""
+        if fout.strip():
+            print(fout.strip())
         m = re.search(r"partialFee \(FLOP\):\s*([0-9.]+)", fout)
         if m and float(m.group(1)) > max_fee:
             err(f"Fee too high: {m.group(1)} > {max_fee}. Stop.")
@@ -87,13 +91,13 @@ def main():
         if m:
             ok(f"Fee OK: {m.group(1)} FLOP")
         else:
-            warn("Fee check unreadable. Proceeding carefully.")
+            warn("Could not read the network fee. Continuing carefully.")
     except Exception as e:
-        warn(f"Fee check failed: {e}. Proceeding carefully.")
+        warn("Could not check the network fee. Continuing carefully.")
     info("== Faucet claim ==")
     frc, _ = run(cli_cmd(cfg) + ["faucet", "request"], env, dry)
     if not dry and frc != 0:
-        warn("Faucet claim failed. Checking existing balance; session can still fire if balance is enough.")
+        warn("Faucet claim did not work. Checking the FLOP you already have.")
     info("== Balance check ==")
     addr = cfg.get("wallet_address")
     if not addr:
@@ -107,11 +111,11 @@ def main():
         if m:
             bal = int(m.group(1)) / 1e18
             if bal < escrow + 0.05:
-                err(f"Balance {bal:.4f} FLOP is below escrow {escrow} + fee buffer. Stop.")
+                err(f"Your balance is {bal:.4f} FLOP. That is too low for {escrow} FLOP plus the fee. Lower escrow_flop in config.json or claim more FLOP first.")
                 return 4
             ok(f"Balance enough: {bal:.4f} FLOP")
         else:
-            warn("Balance unreadable. Proceeding carefully.")
+            warn("Could not read your balance. Continuing carefully.")
     elif dry:
         warn("DRY RUN: balance check skipped.")
     # Unique prompt per user/run: mix topic + angle + example + format.
@@ -130,8 +134,8 @@ def main():
         digest = hashlib.sha256(prompt.encode()).hexdigest()
         if digest not in used:
             break
-    info(f"Unique prompt: {prompt}")
-    info("\n== One test session ==")
+    info(f"Question for the miner: {prompt}")
+    info("\n== Asking a miner ==")
     rc = 1
     for m in miners:
         info(f"Trying miner: {m.get('name', m['miner'])}")
@@ -146,7 +150,7 @@ def main():
         low = out.lower()
         safe_retry = any(x in low for x in ("no live", "no offer", "no free capacity", "not ready", "503"))
         if safe_retry:
-            warn(f"{m.get('name','miner')} unavailable. Trying next miner.")
+            warn(f"{m.get('name','That miner')} is busy. Trying the next miner.")
             continue
         err("STOP: outcome not confirmed. Do not run again until checked.")
         break
@@ -156,7 +160,7 @@ def main():
     if dry:
         ok("Dry run finished. Nothing was signed, claimed, or spent.")
     elif rc == 0:
-        ok("CLI finished. Confirm settlement from balance/vouchers, not this message alone.")
+        ok("Finished. Check your balance and vouchers in your wallet app to confirm it worked.")
     return rc
 
 if __name__ == "__main__":
