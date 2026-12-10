@@ -82,19 +82,18 @@ FLOP.json
 
 3. Never send this file to anyone and never upload it anywhere.
 
-## Step 5 — Create password.txt
+## Step 5 — Put your password in password.txt (already created for you)
 
-1. In this folder, create a plain text file named exactly:
+`password.txt` is already in the folder, empty. You do **not** need to
+create it.
 
-```
-password.txt
-```
-
-2. Put **only** your keystore password inside it — one line, nothing else.
+1. Open `password.txt` in Notepad.
+2. Type **only** your keystore password — one line, nothing else.
 3. Save and close it.
 
 Warning: anyone who copies both `FLOP.json` and `password.txt` can
-unlock the wallet. Keep this folder private.
+unlock the wallet. Keep this folder private. Never upload or share
+either file.
 
 ## Step 6 — Check your config (already created for you)
 
@@ -149,8 +148,8 @@ checked your balance and channels. Never pay twice.
 
 ## Common problems
 
-- **`Missing password.txt`** — you skipped Step 5, or the file is named
-  `password.txt.txt`. Turn on file extensions in Windows Explorer to check.
+- **Password error** — `password.txt` is still empty, or the password
+  inside it is wrong. Open it, check it, and save again.
 - **`Missing keystore file: FLOP.json`** — the keystore is not in this
   folder, or it has a different name. Rename it to exactly `FLOP.json`.
 - **`python` is not recognised** — Python was not added to PATH.
