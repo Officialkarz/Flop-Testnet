@@ -64,9 +64,24 @@ A **terminal** is the window where you type commands. This tool runs
 from the terminal, so this step is very important. Take it slowly.
 
 1. On GitHub, click the green **Code** button, then **Download ZIP**.
-2. Unzip the file. Open the unzipped folder. You should see files
-   like `flop_testnet.py`, `config.json`, and `password.txt`.
-3. Open a terminal **inside that folder**. It must be inside this
+   The file `Flop-Testnet-main.zip` downloads to your computer,
+   usually into your **Downloads** folder.
+2. Extract (unzip) it. Do not try to run the tool from inside the ZIP.
+
+   **Windows:**
+   - Open your **Downloads** folder.
+   - Right-click `Flop-Testnet-main.zip`.
+   - Choose **Extract All**, then click **Extract**.
+   - A new folder called `Flop-Testnet-main` appears. Open it.
+
+   **Linux/WSL:** right-click the ZIP and choose **Extract Here**,
+   or run `unzip Flop-Testnet-main.zip` in a terminal.
+
+3. Inside the extracted folder you should see files like
+   `flop_testnet.py`, `config.json`, and `password.txt`.
+   If you only see another folder with the same name, open that
+   inner folder too — the files are in there.
+4. Open a terminal **inside that folder**. It must be inside this
    folder, not somewhere else on your computer.
 
    **Windows (easiest way):**
@@ -90,7 +105,7 @@ from the terminal, so this step is very important. Take it slowly.
 
    You should see `flop_testnet.py` in the list. If you do not see
    it, you are in the wrong folder. Close the terminal and do
-   step 3 again from inside the unzipped folder.
+   step 4 again from inside the extracted folder.
 
 **How to use the terminal:**
 
