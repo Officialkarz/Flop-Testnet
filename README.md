@@ -170,7 +170,6 @@ checked your balance and channels. Never pay twice.
 - `config.example.json` — backup copy of the default config.
 - `config.test-low.json` — low-escrow example config (1.0 FLOP).
 - `SECURITY.md` — the short security rules.
-- `TODO.md` — known unfinished work.
 
 Your local `FLOP.json`, `password.txt`, and `prompt-state.txt` are
 **yours only** and are blocked by `.gitignore`.
