@@ -1,86 +1,91 @@
 # Flop-Testnet
 
-Unofficial helper for **one** FLOP testnet agent wallet. It tries a faucet
-claim, checks the fee and balance, then runs one paid inference session with
-an independent miner. It is built so a complete beginner with zero coding
-experience can run it by copying and pasting.
+A simple tool for **one** FLOP testnet wallet. It does three things for you:
 
-> Testnet only. Unofficial. No reward is promised. Read the code before
-> using it with a key.
+1. Tries to claim free test FLOP from the faucet (the free FLOP tap).
+2. Checks the network fee and your balance.
+3. Pays a miner's AI to answer one detailed question.
+
+You do not need to know coding. Just follow the steps and copy-paste.
+
+> Testnet only. This is not an official Flop Labs tool. No reward is
+> promised.
 
 ## Before you start — read this first
 
-- Use **your existing** FLOP testnet wallet. Do not create extra wallets
-  for this tool: one participant, one wallet, one score.
-- This tool does **not** need a DID or any `.pem` file. Never put a DID
-  file, seed phrase, or private key in this folder.
-- **Never upload or share** your keystore JSON (for example `FLOP.json`)
-  or `password.txt`. Anyone who copies **both** files can unlock your
-  wallet. Both are blocked by `.gitignore`, but always check the file list
-  before pushing to GitHub yourself.
-- Default escrow is **4.4 FLOP**. If your balance is low, you may lower
-  `escrow_flop` in `config.json` (for example to `1.0`) — but only to an
-  amount at or above a miner's **live** minimum. Miner minimums change
-  often, so a low escrow may find no miner willing to accept it.
-- Vouchers are being recalculated by Flop Labs toward
-  `min(escrow, actual compute × fixed price)`. A large escrow on a tiny
-  prompt may earn little. This tool generates a different detailed prompt
-  for every user and every run (from 17,280 topic/angle/format/focus
-  combinations, with prompts you already used remembered in
-  `prompt-state.txt` so you do not repeat your own) so the miner does
-  real compute and users are not all sending the same message. No voucher
-  amount is promised.
-- If a real run's outcome is unknown, **stop and check** — never run it
-  again blindly and never pay twice.
+- Use the **same wallet you already use** for FLOP testnet. Do not make
+  extra wallets for this tool. One person, one wallet.
+- Never put your **seed words** (the 12 or 24 secret words) in this
+  folder. This tool never needs them.
+- Never send or upload these two files to anyone:
+  - `FLOP.json` — your wallet file
+  - `password.txt` — the password that opens it
+
+  Anyone who gets **both** files can open your wallet.
+- The tool pays **4.4 FLOP** for one question by default. If your
+  balance is low, you can lower that amount in Step 6. But each miner
+  has a lowest price it will accept, and that price changes often.
+  If your amount is too low, no miner will accept it.
+- Flop Labs is changing how vouchers (your points) are counted.
+  Paying a lot for a tiny question may earn very little. So this tool
+  writes a different detailed question for every person, every run.
+  Nobody sends the same question, and you will not repeat your own.
+  No voucher amount is promised.
+- If you are not sure whether a run worked, **stop and check first**.
+  Do not run it again. Never pay twice for the same thing.
 
 ## Step 1 — Install Python and Node.js (one time only)
 
+These are two free programs the tool needs to run.
+
 1. Install **Python 3** from <https://www.python.org/downloads/>.
-   On Windows, tick **"Add python.exe to PATH"** during installation.
-2. Install **Node.js LTS** from <https://nodejs.org/>.
-3. Close and reopen your terminal, then check both are installed:
+   On Windows, tick **"Add python.exe to PATH"** while installing.
+   That tick is what lets your computer find Python later.
+2. Install **Node.js** from <https://nodejs.org/>.
+   Pick the version marked **LTS** (the stable one).
+3. Close your terminal and open it again. A terminal is the black
+   window where you type commands. Then check both programs work:
 
 ```
 python --version
 node --version
 ```
 
-Both commands should print a version number. If `python` is not found on
+Each line should show a version number. If `python` is not found on
 Windows, try `py --version` and use `py` instead of `python` below.
 
-## Step 2 — Download and open the folder
+## Step 2 — Download the tool and open its folder
 
-1. Download this project as a ZIP from GitHub and unzip it.
-2. Open the unzipped folder.
+1. On GitHub, click the green **Code** button, then **Download ZIP**.
+2. Unzip the file and open the folder.
 3. Open a terminal **inside that folder**:
    - Windows: right-click inside the folder and choose
-     **"Open in Terminal"** (or hold Shift, right-click, and choose
-     "Open PowerShell window here").
-   - Linux/WSL: open a terminal and `cd` into the folder.
+     **"Open in Terminal"**.
+   - Linux/WSL: open a terminal and go into the folder with `cd`.
 
-## Step 3 — Install the one dependency (one time only)
+## Step 3 — Install the helper package (one time only)
 
-In that terminal, run:
+In that terminal, type this and press Enter:
 
 ```
 npm install
 ```
 
-Wait for it to finish. This creates a `node_modules` folder. You only
-need to do this once.
+Wait for it to finish. It downloads one small helper the tool needs
+and creates a folder called `node_modules`. You only do this once.
 
-## Step 4 — Put your wallet keystore in the folder
+## Step 4 — Put your wallet file in the folder
 
-1. In your wallet app (for example Talisman or SubWallet), export the
-   **keystore JSON** for your existing FLOP testnet account.
-   This is a `.json` file — it is **not** your seed phrase.
-2. Move that file into this folder and rename it to exactly:
+1. Open your wallet app (for example Talisman or SubWallet).
+2. Export your FLOP testnet account as a **JSON file**. This is your
+   wallet file. It is **not** your seed words.
+3. Move that file into this folder and rename it to exactly:
 
 ```
 FLOP.json
 ```
 
-3. Never send this file to anyone and never upload it anywhere.
+4. Never send this file to anyone. Never upload it anywhere.
 
 ## Step 5 — Put your password in password.txt (already created for you)
 
@@ -88,88 +93,97 @@ FLOP.json
 create it.
 
 1. Open `password.txt` in Notepad.
-2. Type **only** your keystore password — one line, nothing else.
+2. Type **only** the password for your wallet file. One line, nothing else.
 3. Save and close it.
 
 Warning: anyone who copies both `FLOP.json` and `password.txt` can
-unlock the wallet. Keep this folder private. Never upload or share
-either file.
+open your wallet. Keep this folder private.
 
-## Step 6 — Check your config (already created for you)
+## Step 6 — Check your settings (already created for you)
 
-`config.json` is already in the folder. You do **not** need to create
-or copy anything. Just open it in Notepad, edit only if needed, and save.
+`config.json` is already in the folder. This is your settings file.
+You do **not** need to create or copy anything. Just open it in
+Notepad, change something only if you need to, and save.
 
-What each part does:
+What each part means:
 
-- `"escrow_flop": 4.4` — how much FLOP the tool locks for one session.
+- `"escrow_flop": 4.4` — how much FLOP you pay for one question.
   This is the only line most people ever change. If your balance is
-  low, lower it to an amount you can afford (minimum `0.5`), then save.
-  It must still meet a miner's live minimum, or no session will settle.
-- `"miners": [...]` — the miners the tool tries, in order. If the first
-  has no live offer or no capacity, it tries the next one. Leave this
-  list as it is unless you know what you are changing.
-- `"max_fee_checker_flop": 0.01` — your fee safety limit. If the chain
-  fee is above this, the tool stops instead of spending. Leave it.
+  low, lower it to an amount you can afford (lowest `0.5`), then save.
+  It must still be at or above the miner's current lowest price,
+  or the miner will not accept it.
+- `"miners": [...]` — the miners the tool tries, one by one, in order.
+  If the first miner is busy, it tries the next one. Leave this list
+  as it is.
+- `"max_fee_checker_flop": 0.01` — your fee safety limit. If the
+  network fee is higher than this, the tool stops instead of spending
+  your FLOP. Leave it as it is.
 - `"keystore": "FLOP.json"` and `"password_file": "password.txt"` —
-  the file names from Steps 4 and 5. Leave them exactly as they are.
+  the names of your wallet file and password file from Steps 4 and 5.
+  Leave them exactly as they are.
 
-If 4.4 FLOP is fine for you, change nothing — just close the file.
+If 4.4 FLOP is fine for you, change nothing. Just close the file.
 
-## Step 7 — Run it (claims and spends)
+## Step 7 — Run it
 
-Colours: **green** = SUCCESS, **red** = ERROR/STOP,
-**yellow** = WARNING, **cyan** = headings.
+Colours tell you what happened: **green** = it worked,
+**red** = stop, something is wrong, **yellow** = warning,
+**blue** = headings.
 
-If you see a red ERROR, fix that one thing first — the message says
-what is missing.
+If you see red, fix that one thing first. The message tells you what
+is missing.
 
-Run:
+Type this and press Enter:
 
 ```
 python flop_testnet.py --real
 ```
 
-This will, in order:
+The tool will, in order:
 
-1. Check the chain fee and stop if it is above the limit in your config.
-2. Try one faucet claim. If the claim fails, it still checks your
-   existing balance.
-3. Stop if your balance is below the escrow plus a small fee buffer.
-4. Try the miners in your config in order, using a newly generated
-   detailed prompt, until one accepts or an outcome is unknown.
+1. Check the network fee. If the fee is too high, it stops.
+2. Try to claim free FLOP from the faucet. If the claim fails, it
+   still checks the FLOP you already have.
+3. Stop if your balance is too low to pay the miner plus the fee.
+4. Ask the miners one by one until one accepts your question.
 
-After it finishes, confirm settlement from your **balance/voucher
-change**, not from the tool's message alone.
+When it finishes, check your **balance and vouchers** to confirm it
+worked. Do not trust the tool's message alone.
 
-If the outcome is unknown or you see
-`STOP: outcome not confirmed`, **do not run it again** until you have
-checked your balance and channels. Never pay twice.
+If you see `STOP: outcome not confirmed`, it means the tool does not
+know if it worked. **Do not run it again** until you have checked
+your balance. Never pay twice.
 
 ## Common problems
 
 - **Password error** — `password.txt` is still empty, or the password
   inside it is wrong. Open it, check it, and save again.
-- **`Missing keystore file: FLOP.json`** — the keystore is not in this
-  folder, or it has a different name. Rename it to exactly `FLOP.json`.
+- **`Missing keystore file: FLOP.json`** — your wallet file is not in
+  this folder, or it has the wrong name. Rename it to exactly
+  `FLOP.json`.
 - **`python` is not recognised** — Python was not added to PATH.
-  Reinstall Python with "Add python.exe to PATH" ticked, or use `py`.
-- **`npm` is not recognised** — Node.js is not installed, or the terminal
-  was open before you installed it. Close the terminal and open a new one.
-- **Fee too high** — the tool stopped on purpose to protect you.
-  Wait and try again later; fees move.
-- **No live offer / no free capacity** — miners are busy or your escrow
-  is below their live minimum. Wait, or raise the escrow if you can
-  afford it. Do not keep firing repeatedly.
+  Install Python again with "Add python.exe to PATH" ticked, or use
+  `py` instead of `python`.
+- **`npm` is not recognised** — Node.js is not installed, or the
+  terminal was already open before you installed it. Close the
+  terminal and open a new one.
+- **Fee too high** — the tool stopped on purpose to protect your FLOP.
+  Wait a while and try again. Fees go up and down.
+- **No live offer / no free capacity** — the miners are busy right
+  now, or your amount is below their current lowest price. Wait and
+  try again later, or raise your amount if you can afford it. Do not
+  keep running it again and again.
 
-## Files in this project
+## What each file is
 
-- `flop_testnet.py` — the tool. Run it with `--real` to claim/spend.
-- `fee-check.mjs` — read-only fee estimate. No keys, no signing.
-- `config.json` — your config, already created. Edit `escrow_flop` only if needed.
-- `config.example.json` — backup copy of the default config.
-- `config.test-low.json` — low-escrow example config (1.0 FLOP).
-- `SECURITY.md` — the short security rules.
+- `flop_testnet.py` — the tool itself.
+- `config.json` — your settings. Already created for you.
+- `password.txt` — empty file. You put your password inside it.
+- `fee-check.mjs` — checks the network fee. It cannot spend anything.
+- `config.example.json` — a spare copy of the default settings.
+- `config.test-low.json` — spare settings for a low balance (1.0 FLOP).
+- `SECURITY.md` — the short safety rules.
 
-Your local `FLOP.json`, `password.txt`, and `prompt-state.txt` are
-**yours only** and are blocked by `.gitignore`.
+Your `FLOP.json`, your filled-in `password.txt`, and
+`prompt-state.txt` (the list of questions you already used) are
+**yours only**. Never upload or share them.
