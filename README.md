@@ -30,8 +30,8 @@ experience can run it by copying and pasting.
   `prompt-state.txt` so you do not repeat your own) so the miner does
   real compute and users are not all sending the same message. No voucher
   amount is promised.
-- Always do a **dry run first**. If a real run's outcome is unknown,
-  **stop and check** — never run it again blindly and never pay twice.
+- If a real run's outcome is unknown, **stop and check** — never run it
+  again blindly and never pay twice.
 
 ## Step 1 — Install Python and Node.js (one time only)
 
@@ -117,26 +117,15 @@ The default escrow is **4.4 FLOP**. If your balance is low, open
 you can afford (minimum `0.5`), and save. Remember the escrow must still
 meet a miner's live minimum, or no session will settle.
 
-## Step 7 — Dry run (spends nothing)
-
-Run:
-
-```
-python flop_testnet.py
-```
-
-A dry run signs nothing, claims nothing, and spends nothing. It only
-checks your files and shows the commands it *would* run.
+## Step 7 — Run it (claims and spends)
 
 Colours: **green** = SUCCESS, **red** = ERROR/STOP,
-**yellow** = WARNING/DRY RUN, **cyan** = headings.
+**yellow** = WARNING, **cyan** = headings.
 
-If you see a red ERROR, fix that one thing first (the message says what
-is missing), then dry-run again. Do not skip to the real run.
+If you see a red ERROR, fix that one thing first — the message says
+what is missing.
 
-## Step 8 — Real run (claims and spends)
-
-Only after a clean dry run:
+Run:
 
 ```
 python flop_testnet.py --real
@@ -178,7 +167,7 @@ checked your balance and channels. Never pay twice.
 
 ## Files in this project
 
-- `flop_testnet.py` — the tool. Dry-run by default; `--real` claims/spends.
+- `flop_testnet.py` — the tool. Run it with `--real` to claim/spend.
 - `fee-check.mjs` — read-only fee estimate. No keys, no signing.
 - `config.example.json` — example config, default escrow 4.4 FLOP.
 - `config.test-low.json` — low-escrow example config (1.0 FLOP).
