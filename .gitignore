@@ -1,0 +1,12 @@
+password.txt
+FLOP.json
+config.json
+prompt-state.txt
+*.pem
+identity.json
+.env
+secrets/
+state/
+logs/
+__pycache__/
+node_modules/

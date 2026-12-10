@@ -1,0 +1,8 @@
+{
+  "name": "flop-testnet",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@polkadot/api": "^16.0.0"
+  }
+}

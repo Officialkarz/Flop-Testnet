@@ -1,0 +1,26 @@
+{
+  "keystore": "FLOP.json",
+  "password_file": "password.txt",
+  "escrow_flop": 1.0,
+  "miners": [
+    {
+      "name": "bitctrl",
+      "miner": "5GLLCH4yuUCs8tyMTNF18MLB98mVPwccjvNzTQ5ABzVYimaC",
+      "endpoint": "https://flopminer1.bitctrl.io:43002",
+      "model": "qwen/qwen3-4b"
+    },
+    {
+      "name": "m32",
+      "miner": "5F1FL5HwwCR5jP35eB728eVh4YwqgfkJWtC8dP8M6xUNatVG",
+      "endpoint": "https://m32.flopmesh.com",
+      "model": "qwen/qwen3-14b"
+    },
+    {
+      "name": "m03",
+      "miner": "5DqvWdAKdZFMturmXwzKGpzgqsuYxkiWuDH3PFdX4iatVnf2",
+      "endpoint": "https://m03.flopmesh.com",
+      "model": "qwen/qwen3-14b"
+    }
+  ],
+  "max_fee_checker_flop": 0.01
+}

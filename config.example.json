@@ -1,0 +1,33 @@
+{
+  "keystore": "FLOP.json",
+  "password_file": "password.txt",
+  "escrow_flop": 4.4,
+  "miners": [
+    {
+      "name": "edge-19",
+      "miner": "5Hj3ZwL4yE2STuTChiE74ekWGb3QAcKv3ghMFsB6CJZVSbTF",
+      "endpoint": "https://edge-19.f.tensormesh.app",
+      "model": "qwen/qwen3-8b"
+    },
+    {
+      "name": "edge-32",
+      "miner": "5FP8P2XAJf3YkMTJHEhJ7dZvgDpcaHDoZrnDR7rQiDWrmKUY",
+      "endpoint": "https://edge-32.f.tensormesh.app",
+      "model": "qwen/qwen3-8b"
+    },
+    {
+      "name": "edge-37",
+      "miner": "5Fj9KLjZuXhrvn9atieHoUq24cCF12JJeZKMkAqxxdfvhcsK",
+      "endpoint": "https://edge-37.f.tensormesh.app",
+      "model": "qwen/qwen3-8b"
+    },
+    {
+      "name": "edge-21",
+      "miner": "5EnyrLAHjKTwp8Gh6TdXxBLFmA3Em9fGMeMBpKCdCbp9MwvD",
+      "endpoint": "https://edge-21.f.tensormesh.app",
+      "model": "qwen/qwen3-8b",
+      "banned": false
+    }
+  ],
+  "max_fee_checker_flop": 0.01
+}
