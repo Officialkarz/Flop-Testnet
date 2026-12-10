@@ -58,14 +58,50 @@ node --version
 Each line should show a version number. If `python` is not found on
 Windows, try `py --version` and use `py` instead of `python` below.
 
-## Step 2 — Download the tool and open its folder
+## Step 2 — Download the tool and open a terminal in its folder
+
+A **terminal** is the window where you type commands. This tool runs
+from the terminal, so this step is very important. Take it slowly.
 
 1. On GitHub, click the green **Code** button, then **Download ZIP**.
-2. Unzip the file and open the folder.
-3. Open a terminal **inside that folder**:
-   - Windows: right-click inside the folder and choose
-     **"Open in Terminal"**.
-   - Linux/WSL: open a terminal and go into the folder with `cd`.
+2. Unzip the file. Open the unzipped folder. You should see files
+   like `flop_testnet.py`, `config.json`, and `password.txt`.
+3. Open a terminal **inside that folder**. It must be inside this
+   folder, not somewhere else on your computer.
+
+   **Windows (easiest way):**
+   - Open the unzipped folder in File Explorer.
+   - Click in the address bar at the top of the window (where the
+     folder path is shown).
+   - Type `powershell` and press **Enter**.
+   - A blue or black window opens. That is your terminal, and it is
+     already inside the right folder.
+
+   **Windows (other way):** right-click on empty space inside the
+   folder and choose **"Open in Terminal"**.
+
+   **Linux/WSL:** open a terminal and go into the folder with `cd`,
+   for example `cd ~/Downloads/Flop-Testnet-main`.
+
+4. Check you are in the right folder. Type this and press **Enter**:
+
+   - Windows: `dir`
+   - Linux/WSL: `ls`
+
+   You should see `flop_testnet.py` in the list. If you do not see
+   it, you are in the wrong folder. Close the terminal and do
+   step 3 again from inside the unzipped folder.
+
+**How to use the terminal:**
+
+- Copy a command from this guide, click in the terminal window, and
+  paste with **Ctrl + V** (on some Windows terminals, right-click
+  pastes instead).
+- Press **Enter** to run the command.
+- Then wait. Do not close the window while it is working.
+- When it finishes, it shows a new line where you can type again.
+- Keep this same terminal open for all the steps below. If you close
+  it, just open it again the same way, inside the folder.
 
 ## Step 3 — Install the helper package (one time only)
 
